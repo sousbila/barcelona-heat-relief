@@ -1,64 +1,76 @@
-# Group 08 - Barcelona Heat Relief
+# Barcelona Heat Relief
 
-Hands-on project - Open Data and Knowledge Graphs 2026-2027 (UPM, ETSI Informaticos)
+A map of the places in Barcelona that help people cope with heat: climate shelters, drinking fountains and street trees.
+It joins three public datasets into one connected database and lets you explore it in a web app.
 
-## Members
+## The problem
 
-| Name | GitHub user |
-|------|-------------|
-| Bilal Soussane | sousbila |
-| Livia Scoppola | LiviaScoppola |
-| Arianna Balducci | ariannabalducci |
-| Valentin Blin | ValYu777 |
+The city of Barcelona publishes three separate files:
 
-## Project summary
+- **climate shelters**: places where people can cool down, such as libraries, civic centres and parks;
+- **drinking fountains**;
+- **street trees**, with their species.
 
-Knowledge graph and web application that bring together the public resources available in Barcelona to cope with heat: the climate shelter network, public drinking fountains and street trees. Users can explore them on a map, browse them in a catalogue with filters (category, species, neighbourhood, district) and compare neighbourhoods. Neighbourhoods and tree species are to be linked to Wikidata (data linking assignment).
+Each file has its own format and its own identifiers, and none of them refers to the others. A simple question such as "what is near me when it is hot?" needs all three.
 
-## Repository contents
+We cleaned the files and connected them through the neighbourhood, the one thing they have in common. Now you can:
 
-- `csv/` - CSV files of the selected datasets: the original files and the cleaned files (`*-updated.csv`).
-- `docs/course/requirements/datasetRequirements.html` - analysis of the selected datasets against requirements R1-R6.
-- `docs/course/requirements/applicationRequirements.html` - requirements of the application, with user interface mock-ups.
-- `docs/course/analysis.html` - analysis of the data, licence and resource naming strategy.
-- `ontology/` - ontology (`HeatRelief.ttl`) and sample instantiation (`HeatRelief-example.ttl`).
-- `openrefine/` - JSON histories of the OpenRefine operations that produce the `*-updated.csv` files.
-- `mappings/` - RML mappings and Morph-KGC configuration files.
-- `rdf/` - RDF data in Turtle and the verification queries (`queries.sparql`).
-- `scripts/` - helper scripts to convert, check and query the RDF.
-- `docs/course/selfAssessmentHandsOn1.md` to `selfAssessmentHandsOn4.md` - self-assessment of each hands-on assignment.
+- see shelters, fountains and trees on the same map;
+- ask one question that covers all three;
+- compare neighbourhoods, also by number of inhabitants;
+- read more about a tree species or a place, because the data is linked to Wikidata, the free database behind Wikipedia.
 
-## Data sources and attribution
+## An example
 
-All datasets are published by the Ajuntament de Barcelona through Open Data BCN under the Creative Commons Attribution 4.0 International licence (https://creativecommons.org/licenses/by/4.0/).
+**Question:** I am in the el Raval neighbourhood. What is there to help me with the heat?
 
-| Dataset | File in `csv/` | Source |
-|---------|----------------|--------|
-| Climate shelters network | `xarxa-refugis-climatics.csv` | https://opendata-ajuntament.barcelona.cat/data/ca/dataset/xarxa-refugis-climatics |
-| Drinking fountains (2026) | `fonts-beure-2026.csv` | https://opendata-ajuntament.barcelona.cat/data/en/dataset/fonts |
-| Street trees | `arbrat-viari.csv` | https://opendata-ajuntament.barcelona.cat/data/en/dataset/arbrat-viari |
+**Answer from the data:**
 
-Changes made to the data:
+- 18 climate shelters, including 6 civic centres, 3 museums and 1 library (Biblioteca Sant Pau - Santa Creu);
+- 31 drinking fountains;
+- 1,671 street trees. The most common species is the plane tree *Platanus × acerifolia*, with 479 trees.
 
-- `xarxa-refugis-climatics.csv`: the original file is encoded in UTF-16; it was converted to UTF-8 without any other change.
-- `fonts-beure-2026.csv` and `arbrat-viari.csv`: unchanged.
-- `*-updated.csv`: cleaned with OpenRefine in hands-on 3 (operations in `openrefine/`). They are the input of the RDF mappings.
+## How it works
 
-## Generating the RDF
+The connected database is a **knowledge graph**: it stores facts as links between things, for example "this library *is in* el Raval" and "el Raval *is part of* Ciutat Vella".
 
-The RDF is generated from the `*-updated.csv` files with RML mappings and Morph-KGC. The commands are run from this directory, with Python and `pip install morph-kgc`.
-
-```
-python -m morph_kgc mappings/config-trees.ini
-python scripts/nt2ttl.py rdf/trees.nt rdf/trees.ttl
-python scripts/check_rdf.py ontology/HeatRelief.ttl "rdf/*.ttl"
-python scripts/run_queries.py rdf/queries.sparql "rdf/*-with-links.ttl"
+```mermaid
+flowchart LR
+    A[Three city files] --> B[Clean]
+    B --> C[Link to Wikidata]
+    C --> D[Knowledge graph]
+    D --> E[Web app]
 ```
 
-- Morph-KGC does not write Turtle, so `scripts/nt2ttl.py` converts its N-Triples output to Turtle. Morph-KGC appends to its output file, so delete the `.nt` file before running it again. The `.nt` files are not kept in the repository.
-- `mappings/config.ini` applies the four mappings (shelters, fountains, areas and trees) and writes the whole graph to `rdf/graph.nt`. To check that the Turtle files in `rdf/` contain exactly those triples, run:
+1. **Clean** the three files: fix names, fill in missing neighbourhoods, remove placeholders.
+2. **Link** neighbourhoods, districts, tree species and known places to their Wikidata pages.
+3. **Convert** the tables into the knowledge graph, using one shared vocabulary.
+4. **Check** the result with automatic rules, for example "every fountain is in exactly one neighbourhood".
+5. **Explore** it in the web app, which asks the graph for everything it shows.
 
-```
-python -m morph_kgc mappings/config.ini
-python scripts/check_rdf.py ontology/HeatRelief.ttl "rdf/*.ttl" --compare rdf/graph.nt
-```
+## Main numbers
+
+| | |
+|---|---|
+| Places on the map | 147,344 (550 shelters, 1,760 fountains, 145,034 trees) |
+| Areas covered | 73 neighbourhoods in 10 districts |
+| Facts in the graph | 1,567,799 |
+| Links to Wikidata | 584 |
+
+## Team and context
+
+Project for the course Open Data and Knowledge Graphs at the Universidad Politécnica de Madrid (UPM), 2026-2027. This repository holds the work of Group 08, extracted with its history from the [course repository](https://github.com/FacultadInformatica-LinkedData/Curso2026-2027-ODKG).
+
+Team: Bilal Soussane, Livia Scoppola, Arianna Balducci, Valentin Blin.
+
+The web app was developed with AI assistance.
+
+## Data sources
+
+- [Open Data BCN](https://opendata-ajuntament.barcelona.cat/), Ajuntament de Barcelona, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): [climate shelters](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/xarxa-refugis-climatics), [drinking fountains](https://opendata-ajuntament.barcelona.cat/data/en/dataset/fonts) and [street trees](https://opendata-ajuntament.barcelona.cat/data/en/dataset/arbrat-viari), as published on 1 October 2026. We cleaned the data and converted it to a graph.
+- [Wikidata](https://www.wikidata.org/) (CC0): links, images, descriptions and population.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors: background map.
+
+## Read more
+
+[docs/TECHNICAL.md](docs/TECHNICAL.md) explains how the parts fit together and how to run the project.
