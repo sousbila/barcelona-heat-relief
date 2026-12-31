@@ -25,11 +25,11 @@ The first validation found 20 violations:
 
 The data fixes are in `mappings/arbrat-viari-with-links.rml`, and `rdf/arbrat-viari-with-links.ttl` was regenerated with Morph-KGC. After the fixes the graph conforms (`report.ttl`).
 
-Because of the tree fix, CQ5 changes for Sant Martí (5,120 → 5,121 trees): `graphdb/query-result-cq5.csv` was exported again. **GraphDB must be reloaded with the new `rdf/arbrat-viari-with-links.ttl`.**
+Because of the tree fix, CQ5 changes for Sant Martí (5,120 → 5,121 trees): `docs/course/graphdb/query-result-cq5.csv` was exported again. **GraphDB must be reloaded with the new `rdf/arbrat-viari-with-links.ttl`.**
 
 ## How to run
 
-From `HandsOn/Group08` (`pip install pyshacl`):
+From the root of the repository (`pip install pyshacl`):
 
 ```
 python scripts/ontology_to_shapes.py   # first shapes from the ontology

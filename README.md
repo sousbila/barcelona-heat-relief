@@ -18,15 +18,15 @@ Knowledge graph and web application that bring together the public resources ava
 ## Repository contents
 
 - `csv/` - CSV files of the selected datasets: the original files and the cleaned files (`*-updated.csv`).
-- `requirements/datasetRequirements.html` - analysis of the selected datasets against requirements R1-R6.
-- `requirements/applicationRequirements.html` - requirements of the application, with user interface mock-ups.
-- `analysis.html` - analysis of the data, licence and resource naming strategy.
+- `docs/course/requirements/datasetRequirements.html` - analysis of the selected datasets against requirements R1-R6.
+- `docs/course/requirements/applicationRequirements.html` - requirements of the application, with user interface mock-ups.
+- `docs/course/analysis.html` - analysis of the data, licence and resource naming strategy.
 - `ontology/` - ontology (`HeatRelief.ttl`) and sample instantiation (`HeatRelief-example.ttl`).
 - `openrefine/` - JSON histories of the OpenRefine operations that produce the `*-updated.csv` files.
 - `mappings/` - RML mappings and Morph-KGC configuration files.
 - `rdf/` - RDF data in Turtle and the verification queries (`queries.sparql`).
 - `scripts/` - helper scripts to convert, check and query the RDF.
-- `selfAssessmentHandsOn1.md` to `selfAssessmentHandsOn4.md` - self-assessment of each hands-on assignment.
+- `docs/course/selfAssessmentHandsOn1.md` to `selfAssessmentHandsOn4.md` - self-assessment of each hands-on assignment.
 
 ## Data sources and attribution
 
@@ -52,7 +52,7 @@ The RDF is generated from the `*-updated.csv` files with RML mappings and Morph-
 python -m morph_kgc mappings/config-trees.ini
 python scripts/nt2ttl.py rdf/trees.nt rdf/trees.ttl
 python scripts/check_rdf.py ontology/HeatRelief.ttl "rdf/*.ttl"
-python scripts/run_queries.py rdf/queries.sparql "rdf/*.ttl"
+python scripts/run_queries.py rdf/queries.sparql "rdf/*-with-links.ttl"
 ```
 
 - Morph-KGC does not write Turtle, so `scripts/nt2ttl.py` converts its N-Triples output to Turtle. Morph-KGC appends to its output file, so delete the `.nt` file before running it again. The `.nt` files are not kept in the repository.

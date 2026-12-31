@@ -10,14 +10,14 @@ the graph.
 Requirements: GraphDB Desktop, Python 3 and Internet access (map tiles, Leaflet and Wikidata).
 
 1. Once: in GraphDB create the repository `barcelona-heat-relief` (ruleset without inference,
-   "Disable owl:sameAs" checked) and import these files of `HandsOn/Group08` into the default graph:
+   "Disable owl:sameAs" checked) and import these files of the repository into the default graph:
    - `ontology/HeatRelief.ttl`
    - `rdf/areas-with-links.ttl`
    - `rdf/xarxa-refugis-climatics-with-links.ttl`
    - `rdf/fonts-beure-2026-with-links.ttl`
    - `rdf/arbrat-viari-with-links.ttl`
 
-   The repository then holds 1,567,801 statements (`SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }`).
+   The repository then holds 1,567,799 statements (`SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }`).
 2. Start GraphDB Desktop.
 3. From this folder run `python serve.py`: it opens http://localhost:8080/ in the browser.
    Stop it with Ctrl+C.
@@ -35,7 +35,7 @@ needs no CORS setting. Options: `--port`, `--graphdb <SPARQL endpoint of the rep
 | Map | Shelters, fountains and trees as layers that can be switched on and off; pop-up with the details of each resource | FR1, FR5 |
 | Catalogue | Table of the resources with the same filters, a switch for each type, free-text search and pages. Choosing a shelter category shows the shelters only and choosing a species the trees only; the other types can be switched on again | FR6 |
 | Neighbourhoods | Summary of the selected neighbourhood, cards of its most frequent species with Wikidata data, comparison of all neighbourhoods per inhabitant | FR7, FR8, FR9 |
-| Queries | The eight questions of `requirements/applicationRequirements.html` (section 5), each with its SPARQL query and its result, and a free SPARQL editor | |
+| Queries | The eight questions of `docs/course/requirements/applicationRequirements.html` (section 5), each with its SPARQL query and its result, and a free SPARQL editor | |
 
 Map, Catalogue and Neighbourhoods end with a "SPARQL used" panel that shows the queries sent for the
 current selection. Street trees (145,034) are requested only for a selected district, neighbourhood

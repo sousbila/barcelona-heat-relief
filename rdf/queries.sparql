@@ -1,11 +1,11 @@
-# Queries to verify the RDF data of Group 08 (rdf/*.ttl).
+# Queries to verify the RDF data of Group 08 (rdf/*-with-links.ttl).
 # The file holds 14 independent queries. All of them can be run on the union of the Turtle files with:
-#   python scripts/run_queries.py rdf/queries.sparql "rdf/*.ttl"
+#   python scripts/run_queries.py rdf/queries.sparql "rdf/*-with-links.ttl"
 # With another SPARQL tool, load the Turtle files into one graph and run one query at a time.
 # The expected result of each query, computed from the CSV files in csv/, is given in the comments.
 
 # Q1. Number of individuals per class.
-# Expected: ClimateShelter 550, District 10, DrinkingFountain 1760, Neighbourhood 73, ShelterCategory 11, StreetTree 145034, TreeSpecies 288.
+# Expected: ClimateShelter 550, District 10, DrinkingFountain 1760, Facility 213, Neighbourhood 73, ShelterCategory 11, StreetTree 145034, TreeSpecies 288.
 PREFIX hr: <https://w3id.org/barcelona-heat-relief/ontology/HeatRelief#>
 SELECT ?class (COUNT(DISTINCT ?individual) AS ?individuals)
 WHERE { ?individual a ?class }
@@ -50,7 +50,7 @@ WHERE {
 }
 
 # Q6. Climate shelters, drinking fountains and street trees with no neighbourhood.
-# Expected: 1 row, the street tree 0345745AR (no neighbourhood in the source).
+# Expected: no rows. The street tree 0345745AR has no neighbourhood in the source; the mapping assigns that of the nearest trees.
 PREFIX hr: <https://w3id.org/barcelona-heat-relief/ontology/HeatRelief#>
 SELECT ?class ?element
 WHERE {
@@ -60,7 +60,7 @@ WHERE {
 }
 
 # Q7. Links whose target is not described in the data, per property.
-# Expected: dangling = 0 for every property; links: hasShelterCategory 550, hasSpecies 145034, isLocatedInNeighbourhood 147343, isPartOfDistrict 73.
+# Expected: dangling = 0 for every property; links: hasShelterCategory 550, hasSpecies 145034, isLocatedInNeighbourhood 147344, isPartOfDistrict 73.
 PREFIX hr: <https://w3id.org/barcelona-heat-relief/ontology/HeatRelief#>
 SELECT ?property (COUNT(*) AS ?links) (SUM(IF(BOUND(?target), 0, 1)) AS ?dangling)
 WHERE {
@@ -151,7 +151,7 @@ ORDER BY DESC(?trees) ?species
 LIMIT 10
 
 # Q14. Climate shelters, drinking fountains and street trees of the ten neighbourhoods with most trees.
-# Expected (shelters, fountains, trees): la Dreta de l'Eixample 23, 59, 6087; Sant Andreu 38, 54, 5000; les Corts 14, 37, 4953; el Poble-sec 18, 77, 4734; la Verneda i la Pau 7, 36, 4243; el Besòs i el Maresme 12, 64, 4160; Pedralbes 4, 29, 4157; el Poblenou 11, 46, 3847; Sant Gervasi - Galvany 9, 31, 3689; l'Antiga Esquerra de l'Eixample 7, 30, 3608.
+# Expected (shelters, fountains, trees): la Dreta de l'Eixample 23, 59, 6087; Sant Andreu 38, 54, 5000; les Corts 14, 37, 4953; el Poble-sec 18, 77, 4734; la Verneda i la Pau 7, 36, 4243; el Besòs i el Maresme 12, 64, 4161; Pedralbes 4, 29, 4157; el Poblenou 11, 46, 3847; Sant Gervasi - Galvany 9, 31, 3689; l'Antiga Esquerra de l'Eixample 7, 30, 3608.
 PREFIX hr: <https://w3id.org/barcelona-heat-relief/ontology/HeatRelief#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?neighbourhood

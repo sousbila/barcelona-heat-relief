@@ -7,12 +7,12 @@
 @base <https://w3id.org/barcelona-heat-relief/mappings/areas-with-links#> .
 
 # Districts and neighbourhoods, with their Wikidata items (csv/fonts-beure-2026-with-links.csv).
-# Paths are relative to the HandsOn/Group08 directory, where Morph-KGC is run.
+# Paths are relative to the root of the repository, where Morph-KGC is run.
 #
 # The logical sources are SQL views over the CSV file (rml:query, executed by Morph-KGC with DuckDB):
 # one row per district (10) and one per neighbourhood (73). The columns WIKIDATA-DISTRICTE and
 # WIKIDATA-BARRI hold the QIDs found by reconciling NOM_DISTRICTE and NOM_BARRI in OpenRefine
-# (lodrefine/fonts-beure-2026-with-links.json); they become owl:sameAs links to Wikidata.
+# (openrefine/lodrefine/fonts-beure-2026-with-links.json); they become owl:sameAs links to Wikidata.
 #
 # URIs of the individuals (feedback on HO4): the identifier is a slug of the name, readable and meaningful,
 # never the numeric code of the source. slug = lower case, accents removed, the middle dot of "l·l" removed,

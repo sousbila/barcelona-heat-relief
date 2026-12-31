@@ -1,6 +1,6 @@
 """Run the queries of a .sparql file on one or more RDF files and print the results.
 
-Usage: python scripts/run_queries.py rdf/queries.sparql "rdf/*.ttl"
+Usage: python scripts/run_queries.py rdf/queries.sparql "rdf/*-with-links.ttl"
 
 The queries in the file are separated by comment lines that start with "# Q".
 """
@@ -53,6 +53,6 @@ def main(query_file, data_files):
 
 if __name__ == "__main__":
     if len(sys.argv) < 3:
-        sys.exit('Usage: python scripts/run_queries.py rdf/queries.sparql "rdf/*.ttl"')
+        sys.exit('Usage: python scripts/run_queries.py rdf/queries.sparql "rdf/*-with-links.ttl"')
     files = [p for arg in sys.argv[2:] for p in sorted(glob.glob(arg))]
     main(sys.argv[1], files)

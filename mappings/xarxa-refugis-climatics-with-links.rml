@@ -14,10 +14,10 @@
 # The column facility_name is the place that hosts the shelter: institution_name when the source gives it
 # (e.g. the swimming pool "Piscina Coberta" is hosted by the "Centre Esportiu Municipal Joan Miró"), otherwise
 # the shelter itself (a library, a museum, a market...). The column wikidata_id holds the QID of the facility,
-# found by reconciling facility_name in OpenRefine (lodrefine/xarxa-refugis-climatics-with-links.json); it is
+# found by reconciling facility_name in OpenRefine (openrefine/lodrefine/xarxa-refugis-climatics-with-links.json); it is
 # filled only when the match was verified, so a shelter without a QID has no hr:isHostedBy link.
 # Each facility is a resource of the dataset (resource/Facility/{slug of its name}) linked with owl:sameAs to its Wikidata item.
-# Paths are relative to the HandsOn/Group08 directory, where Morph-KGC is run.
+# Paths are relative to the root of the repository, where Morph-KGC is run.
 #
 # The logical sources are SQL views over the CSV file (rml:query, executed by Morph-KGC with DuckDB),
 # so that values that need more than one column can be built without leaving holes:
