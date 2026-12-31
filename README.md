@@ -89,6 +89,10 @@ The web app was developed with AI assistance.
 - [Wikidata](https://www.wikidata.org/) (CC0): links, images, descriptions and population.
 - [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors: background map.
 
+## Licence
+
+The code is released under the [MIT licence](LICENSE). It does not cover the data, which remains under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (Open Data BCN, Ajuntament de Barcelona).
+
 ## Read more
 
 [docs/TECHNICAL.md](docs/TECHNICAL.md) explains how the parts fit together and how to run the project.
