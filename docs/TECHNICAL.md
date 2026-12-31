@@ -33,7 +33,7 @@ Files without `-with-links` in `rdf/` and `mappings/` are the previous version o
 | `app/` | Web app and its local server |
 | `csv/` | Original, cleaned and linked tables |
 | `docs/` | This guide |
-| `docs/course/` | Course deliverables: requirements, analysis, self-assessments, evaluation, results of the eight application questions |
+| `docs/course/` | Course deliverables: requirements, analysis, results of the eight application questions |
 | `mappings/` | RML rules and Morph-KGC configuration files |
 | `ontology/` | Ontology, its diagram and an example |
 | `openrefine/` | Cleaning operations, and linking operations in `lodrefine/` |

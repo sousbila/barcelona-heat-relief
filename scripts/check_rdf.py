@@ -1,4 +1,4 @@
-"""Check RDF files against the self-assessment criteria of hands-on 4.
+"""Check the quality of the RDF files: types, labels, IRIs, values, domains and ranges.
 
 Usage: python scripts/check_rdf.py ontology/HeatRelief.ttl "rdf/*.ttl" [--compare rdf/graph.nt]
 
