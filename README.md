@@ -20,6 +20,24 @@ We cleaned the files and connected them through the neighbourhood, the one thing
 - compare neighbourhoods, also by number of inhabitants;
 - read more about a tree species or a place, because the data is linked to Wikidata, the free database behind Wikipedia.
 
+## The web app
+
+![Map of el Raval with shelters, fountains and trees](docs/images/map.png)
+
+*Map: the shelters (orange), fountains (blue) and trees (green) of the el Raval neighbourhood.*
+
+![Summary page of el Raval](docs/images/neighbourhood.png)
+
+*Neighbourhood page: totals, types of shelter and the list of shelters. The description, population and photo come from Wikidata.*
+
+![Table that compares neighbourhoods](docs/images/comparison.png)
+
+*Comparison: neighbourhoods ordered by number of shelters per 10,000 inhabitants.*
+
+![A question and its table of results](docs/images/queries.png)
+
+*Questions: the climate shelters of la Dreta de l'Eixample with their category and address, one of eight ready-made questions.*
+
 ## An example
 
 **Question:** I am in the el Raval neighbourhood. What is there to help me with the heat?
